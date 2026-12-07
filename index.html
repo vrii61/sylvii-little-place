@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -15,7 +16,7 @@ section{padding:65px 0;scroll-margin-top:20px}.section-head{text-align:center;ma
 .garden{min-height:235px;display:flex;align-items:end;justify-content:center;gap:clamp(10px,4vw,34px);padding:25px 10px 5px;position:relative;overflow:hidden}.flower{font-size:clamp(2.7rem,7vw,4.2rem);background:none;filter:grayscale(.2);transition:transform .25s;animation:sway 3s ease-in-out infinite;transform-origin:bottom}.flower:nth-child(even){animation-delay:.7s}.flower:hover{transform:scale(1.2)}@keyframes sway{0%,100%{rotate:-4deg}50%{rotate:5deg}}.garden:after{content:"";position:absolute;bottom:0;left:5%;right:5%;height:2px;background:#c9d4c4;border-radius:100%}.hint{text-align:center;color:var(--muted);font-size:.9rem;margin:12px 0 0}
 .jar-area{text-align:center}.jar{font-size:5rem;display:block;margin:4px auto 10px;filter:drop-shadow(0 8px 8px #a9a18b22);animation:float 4s ease-in-out infinite}.message{min-height:76px;display:grid;place-items:center;font:italic 1.25rem Georgia,serif;color:var(--sage-dark);max-width:550px;margin:8px auto 18px}
 .letter-wrap{display:grid;place-items:center;min-height:220px}.envelope{width:min(330px,85%);height:185px;position:relative;background:#e8e5d8;border-radius:8px;cursor:pointer;box-shadow:0 10px 25px #5552;transition:.3s}.envelope:before{content:"";position:absolute;inset:0;background:#d9d6c8;clip-path:polygon(0 0,50% 58%,100% 0);border-radius:8px 8px 0 0}.envelope:after{content:"";position:absolute;inset:0;background:#f0eee4;clip-path:polygon(0 100%,50% 43%,100% 100%);border-radius:0 0 8px 8px}.seal{position:absolute;z-index:2;top:48%;left:50%;transform:translate(-50%,-50%);background:var(--sage-dark);color:white;width:38px;height:38px;border-radius:50%;display:grid;place-items:center}.letter{display:none;max-width:620px;margin:25px auto 0;text-align:left;font:1.08rem/1.9 Georgia,serif;color:#59665b;white-space:pre-line}.letter.show{display:block;animation:fade .8s ease}.envelope.open{transform:translateY(8px) scale(.97);opacity:.45}@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.gamebox{text-align:center}.star{font-size:2rem;background:none;position:relative;transition:transform .15s}.score{font-weight:700;color:var(--sage-dark);margin:8px}.gamefield{height:125px;background:#f4f3ec;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:18px;margin:16px 0;overflow:hidden}.gamefield .star{animation:float 2s ease-in-out infinite}
+.gamebox{text-align:center}.score{font-weight:700;color:var(--sage-dark);margin:8px}.gamefield{min-height:125px;background:#f4f3ec;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:clamp(12px,4vw,25px);margin:16px 0;overflow:hidden;padding:15px}.wish-star{font-size:2.4rem;background:none;transition:transform .2s;animation:float 2.5s ease-in-out infinite}.wish-star:nth-child(even){animation-delay:.5s}.wish-star:hover{transform:scale(1.3)}.wish-form{display:none;margin:22px auto 0;max-width:520px}.wish-form.show{display:block;animation:fade .7s}.wish-form label{display:block;color:var(--sage-dark);font:1.3rem Georgia,serif;margin-bottom:12px}.wish-input{width:100%;min-height:105px;padding:14px;border:1px solid var(--line);border-radius:14px;background:#fffefa;color:var(--ink);font:1rem/1.6 inherit;resize:vertical;outline:none}.wish-input:focus{border-color:var(--sage-dark)}.wish-submit{margin-top:14px}.wish-result{display:none;margin:22px auto 0;padding:22px;background:#edf0e9;border:1px solid #e2e8df;border-radius:18px;max-width:520px;animation:fade .8s}.wish-result.show{display:block}.wish-result h3{font:400 1.7rem Georgia,serif;color:var(--sage-dark);margin:5px 0 12px}.wish-result p{color:#59665b;overflow-wrap:anywhere}.wish-final{font:italic 1.1rem Georgia,serif;color:var(--sage-dark);margin-top:15px}
 .end{text-align:center;background:#edf0e9;border:1px solid #e2e8df;border-radius:28px;padding:42px 22px}.end h2{font:400 clamp(2rem,5vw,3rem) Georgia,serif;margin:10px 0}.end p{max-width:520px;margin:0 auto 20px;color:#6f7d70}.hidden-note{display:none;margin-top:20px;font:italic 1.25rem Georgia,serif;color:var(--sage-dark)}.hidden-note.show{display:block;animation:fade .7s}
 footer{text-align:center;padding:30px 0 45px;color:#9a9f96;font-size:.82rem}
 .petal{position:fixed;top:-25px;pointer-events:none;z-index:5;animation:fall linear forwards;opacity:.7}@keyframes fall{to{transform:translateY(110vh) rotate(500deg);opacity:0}}
@@ -53,8 +54,28 @@ Take care of yourself, alright? You matter. ♡</div></div>
     </section>
 
     <section id="game">
-      <div class="section-head"><div class="eyebrow">04 · a tiny distraction</div><h2>Catch the little stars</h2><p>Tap the stars and collect five. That's your tiny mission.</p></div>
-      <div class="panel gamebox"><div class="score" id="score">Stars collected: 0 / 5</div><div class="gamefield" id="gamefield"><button class="star" aria-label="Collect star">⭐</button><button class="star" aria-label="Collect star">✨</button><button class="star" aria-label="Collect star">🌟</button></div><button class="soft" id="resetGame">Start again ↻</button><p class="hint" id="gameHint">A very important mission. Extremely serious. (Not really.)</p></div>
+      <div class="section-head"><div class="eyebrow">04 · make a little wish</div><h2>Make a wish ✨</h2><p>Collect five stars, then make a wish from your heart.</p></div>
+      <div class="panel gamebox">
+        <div class="score" id="score">Stars collected: 0 / 5</div>
+        <div class="gamefield" id="gamefield">
+          <button class="wish-star" aria-label="Collect star">⭐</button>
+          <button class="wish-star" aria-label="Collect star">✨</button>
+          <button class="wish-star" aria-label="Collect star">🌟</button>
+        </div>
+        <p class="hint" id="gameHint">Tap the little stars to collect them. Your wish is waiting! ♡</p>
+        <div class="wish-form" id="wishForm">
+          <label for="wishInput">Close your eyes and make a wish... 🌷</label>
+          <textarea class="wish-input" id="wishInput" placeholder="Type your wish here..." maxlength="300"></textarea>
+          <button class="primary wish-submit" id="wishSubmit">Make my wish ✨</button>
+        </div>
+        <div class="wish-result" id="wishResult">
+          <div style="font-size:2rem">🌟 ✨ 🌷</div>
+          <h3>Your wish is out there!</h3>
+          <p id="wishDisplay"></p>
+          <div class="wish-final">May life bring you beautiful surprises, lovely moments and countless reasons to smile. Happy Birthday, Sylvii! ♡</div>
+        </div>
+        <button class="soft" id="resetGame" style="margin-top:18px">Start again ↻</button>
+      </div>
     </section>
 
     <section id="surprise">
@@ -66,22 +87,75 @@ Take care of yourself, alright? You matter. ♡</div></div>
 <script>
 const notes=[
  "Just in case nobody has told you today: you're doing better than you think.",
-  "Even your smallest efforts deserve recognition.",
- "Some days are for blooming. Some are for growing roots.",
  "I hope you realise how wonderful you are, even on the days you doubt yourself.",
- "Drink some water, relax your shoulders, and take one slow breath.",
- "Even the moon has phases. You're allowed to have yours.",
  "I hope life gives you countless reasons to smile.",
- "I hope you find one unexpectedly lovely thing today.",
-  "Never underestimate how much your presence means to the people around you.",
-  "I hope you never feel the need to dim your light for anyone.",
+ "Please remember to be proud of yourself. You've come further than you think.",
+ "I hope you never feel the need to dim your light for anyone.",
+ "If today feels difficult, remember that tomorrow holds another chance.",
+ "Even your smallest efforts deserve recognition.",
+ "Never underestimate how much your presence means to the people around you."
 ];
 document.getElementById('noteBtn').addEventListener('click',()=>{const el=document.getElementById('message');let n=notes[Math.floor(Math.random()*notes.length)];el.animate([{opacity:0,transform:'translateY(7px)'},{opacity:1,transform:'translateY(0)'}],{duration:350});el.textContent=n;});
 document.querySelectorAll('.flower').forEach((f)=>f.addEventListener('click',()=>{const blooms=['🌺','🪻','💐','🌹','🌻'];f.textContent=blooms[Math.floor(Math.random()*blooms.length)];f.style.transform='scale(1.25)';document.getElementById('gardenHint').textContent='Look at that — a little more colour. ♡';setTimeout(()=>f.style.transform='',300);}));
 document.getElementById('envelope').addEventListener('click',()=>{document.getElementById('envelope').classList.add('open');document.getElementById('letterText').classList.add('show');document.getElementById('letterHint').textContent='A small note, just for you.';});
-let score=0;function updateScore(){document.getElementById('score').textContent=`Stars collected: ${score} / 5`;if(score>=5)document.getElementById('gameHint').textContent='Mission accomplished! You are officially a star collector. 🌟';}
-document.querySelectorAll('.star').forEach(s=>s.addEventListener('click',()=>{if(score<5){score++;s.textContent=['💫','🌟','⭐','✨'][Math.floor(Math.random()*4)];s.style.transform='scale(1.4)';updateScore();if(score===5)document.getElementById('gamefield').innerHTML='<span style="font-size:2.2rem">🎉 🌟 🎉</span>';}}));
-document.getElementById('resetGame').addEventListener('click',()=>{score=0;document.getElementById('gamefield').innerHTML='<button class="star" aria-label="Collect star">⭐</button><button class="star" aria-label="Collect star">✨</button><button class="star" aria-label="Collect star">🌟</button>';document.querySelectorAll('.star').forEach(s=>s.addEventListener('click',()=>{if(score<5){score++;s.textContent='💫';updateScore();if(score===5)document.getElementById('gamefield').innerHTML='<span style="font-size:2.2rem">🎉 🌟 🎉</span>';}}));document.getElementById('gameHint').textContent='A very important mission. Extremely serious. (Not really.)';updateScore();});
+
+let score=0;
+const gamefield=document.getElementById('gamefield');
+const scoreDisplay=document.getElementById('score');
+const gameHint=document.getElementById('gameHint');
+const wishForm=document.getElementById('wishForm');
+const wishInput=document.getElementById('wishInput');
+const wishResult=document.getElementById('wishResult');
+
+function updateScore(){
+ scoreDisplay.textContent=`Stars collected: ${score} / 5`;
+ if(score>=5){
+   gamefield.innerHTML='<span style="font-size:2.5rem">🌟 ✨ 🌟</span>';
+   gameHint.textContent='You collected all five stars! Now make your wish. ♡';
+   wishForm.classList.add('show');
+ }
+}
+function collectStar(button){
+ if(score>=5)return;
+ score++;
+ button.textContent=['💫','🌟','⭐','✨'][Math.floor(Math.random()*4)];
+ button.disabled=true;
+ button.style.opacity='.35';
+ button.style.transform='scale(.8)';
+ updateScore();
+}
+function addStarListeners(){
+ document.querySelectorAll('.wish-star').forEach(star=>{
+   star.addEventListener('click',()=>collectStar(star));
+ });
+}
+addStarListeners();
+
+document.getElementById('wishSubmit').addEventListener('click',()=>{
+ const wish=wishInput.value.trim();
+ if(!wish){
+   wishInput.focus();
+   wishInput.placeholder='Write your little wish first... ♡';
+   return;
+ }
+ document.getElementById('wishDisplay').textContent='“'+wish+'”';
+ wishForm.classList.remove('show');
+ wishResult.classList.add('show');
+ gameHint.textContent='A little wish, sent into the universe. ✨';
+});
+
+document.getElementById('resetGame').addEventListener('click',()=>{
+ score=0;
+ scoreDisplay.textContent='Stars collected: 0 / 5';
+ gamefield.innerHTML='<button class="wish-star" aria-label="Collect star">⭐</button><button class="wish-star" aria-label="Collect star">✨</button><button class="wish-star" aria-label="Collect star">🌟</button>';
+ wishForm.classList.remove('show');
+ wishResult.classList.remove('show');
+ wishInput.value='';
+ wishInput.placeholder='Type your wish here...';
+ gameHint.textContent='Tap the little stars to collect them. Your wish is waiting! ♡';
+ addStarListeners();
+});
+
 document.getElementById('surpriseBtn').addEventListener('click',()=>{document.getElementById('surpriseNote').classList.toggle('show');});
 let audioCtx=null,playing=false,melodyTimer=null,noteIndex=0;
 const melody=[261.63,329.63,392.00,329.63,293.66,349.23,440.00,392.00];
