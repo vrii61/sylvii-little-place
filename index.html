@@ -65,16 +65,16 @@ Take care of yourself, alright? You matter. ♡</div></div>
 </div>
 <script>
 const notes=[
- "You don't need to earn rest. You deserve it.",
- "A reminder: you're doing better than you think.",
+ "Just in case nobody has told you today: you're doing better than you think.",
+  "Even your smallest efforts deserve recognition.",
  "Some days are for blooming. Some are for growing roots.",
- "You make the world a little more interesting just by being in it.",
+ "I hope you realise how wonderful you are, even on the days you doubt yourself.",
  "Drink some water, relax your shoulders, and take one slow breath.",
  "Even the moon has phases. You're allowed to have yours.",
- "Tiny progress is still progress.",
+ "I hope life gives you countless reasons to smile.",
  "I hope you find one unexpectedly lovely thing today.",
- "You are more than one difficult day.",
- "Official permission to do absolutely nothing for five minutes. Signed: the universe."
+  "Never underestimate how much your presence means to the people around you.",
+  "I hope you never feel the need to dim your light for anyone.",
 ];
 document.getElementById('noteBtn').addEventListener('click',()=>{const el=document.getElementById('message');let n=notes[Math.floor(Math.random()*notes.length)];el.animate([{opacity:0,transform:'translateY(7px)'},{opacity:1,transform:'translateY(0)'}],{duration:350});el.textContent=n;});
 document.querySelectorAll('.flower').forEach((f)=>f.addEventListener('click',()=>{const blooms=['🌺','🪻','💐','🌹','🌻'];f.textContent=blooms[Math.floor(Math.random()*blooms.length)];f.style.transform='scale(1.25)';document.getElementById('gardenHint').textContent='Look at that — a little more colour. ♡';setTimeout(()=>f.style.transform='',300);}));
