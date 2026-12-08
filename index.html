@@ -208,24 +208,60 @@ section{
   margin:12px 0 0;
 }
 
-.jar-area{text-align:center}
+.jar-area{
+  text-align:center;
+}
+
+.jar-stage{
+  position:relative;
+  width:100%;
+  max-width:760px;
+  height:440px;
+  margin:0 auto 12px;
+}
 
 .jar{
-  font-size:5rem;
-  display:block;
-  margin:4px auto 10px;
-  filter:drop-shadow(0 8px 15px #e4c99533);
-  animation:float 4s ease-in-out infinite;
+  position:absolute;
+  top:50%;
+  left:50%;
+  width:94px;
+  height:94px;
+  font-size:3.5rem;
+  display:grid;
+  place-items:center;
+  margin:0;
+  border:1px solid #6e6650;
+  border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#34352b,#171a16 72%);
+  box-shadow:0 8px 24px #e4c99518;
+  transform:translate(-50%,-50%);
+  animation:jarFloat 4s ease-in-out infinite;
+  z-index:2;
+}
+
+@keyframes jarFloat{
+  0%,100%{transform:translate(-50%,-50%)}
+  50%{transform:translate(-50%,-54%)}
 }
 
 .message{
-  min-height:76px;
+  position:absolute;
+  top:50%;
+  left:50%;
+  width:min(300px,42%);
+  min-height:82px;
   display:grid;
   place-items:center;
-  font:italic 1.25rem Georgia,serif;
-  color:#d4c8a9;
-  max-width:550px;
-  margin:8px auto 18px;
+  font:italic 1.15rem/1.55 Georgia,serif;
+  color:#e2d4b8;
+  margin:0;
+  padding:16px 18px;
+  background:#101310;
+  border:1px solid #b99b68;
+  border-radius:15px;
+  box-shadow:0 8px 24px #0007;
+  z-index:1;
+  transition:opacity .25s ease;
 }
 
 .letter-wrap{
@@ -288,12 +324,15 @@ section{
   white-space:pre-line;
 }
 
-.letter.show{display:block;animation:fade .8s ease}
-.envelope.open{transform:translateY(8px) scale(.97);opacity:.45}
+.letter.show{
+  display:block;
+  animation:fade .8s ease,letterFloat 5s ease-in-out .8s infinite;
+  transform-origin:center;
+}
 
-@keyframes fade{
-  from{opacity:0;transform:translateY(8px)}
-  to{opacity:1;transform:none}
+@keyframes letterFloat{
+  0%,100%{transform:translateY(0) rotate(-1.5deg)}
+  50%{transform:translateY(-5px) rotate(-1.5deg)}
 }
 
 /* MAKE A WISH GAME */
@@ -453,6 +492,8 @@ footer{
 }
 
 @media(max-width:600px){
+  .jar-stage{height:440px}
+ .message{width:min(300px,88%);font-size:1.05rem} 
   .hero{min-height:70vh}
   .s1{left:5%}
   .s2{right:6%}
@@ -515,10 +556,12 @@ footer{
   </div>
 
   <div class="panel jar-area">
+  <div class="jar-stage" id="jarStage">
     <span class="jar">🏺</span>
     <div class="message" id="message">There's a little sunshine in you, even on cloudy days.</div>
-    <button class="soft" id="noteBtn">Pick another note ✨</button>
   </div>
+  <button class="soft" id="noteBtn">Pick another note ✨</button>
+</div>
 </section>
 
 <section id="letter">
@@ -604,14 +647,55 @@ const notes=[
  "Never underestimate how much your presence means to the people around you."
 ];
 
+const messageEl = document.getElementById('message');
+
+let messagePosition = 0;
+
+function moveMessageAroundJar(){
+
+  const isMobile = window.matchMedia('(max-width:600px)').matches;
+
+  const desktopPositions = [
+    {x:0, y:-150},
+    {x:260, y:0},
+    {x:0, y:150},
+    {x:-260, y:0}
+  ];
+
+  const mobilePositions = [
+    {x:0, y:-150},
+    {x:0, y:150}
+  ];
+
+  const positions = isMobile ? mobilePositions : desktopPositions;
+
+  const position = positions[messagePosition % positions.length];
+
+  messageEl.style.left = `calc(50% + ${position.x}px)`;
+  messageEl.style.top = `calc(50% + ${position.y}px)`;
+  messageEl.style.transform = 'translate(-50%, -50%)';
+
+  messagePosition++;
+}
+
+moveMessageAroundJar();
+
 document.getElementById('noteBtn').addEventListener('click',()=>{
- const el=document.getElementById('message');
- const n=notes[Math.floor(Math.random()*notes.length)];
- el.animate(
-   [{opacity:0,transform:'translateY(7px)'},{opacity:1,transform:'translateY(0)'}],
-   {duration:350}
- );
- el.textContent=n;
+
+  const n = notes[Math.floor(Math.random() * notes.length)];
+
+  messageEl.style.opacity = '0';
+
+  setTimeout(()=>{
+
+    messageEl.textContent = n;
+
+    moveMessageAroundJar();
+
+    messageEl.style.opacity = '1';
+
+  },180);
+
 });
 
 document.querySelectorAll('.flower').forEach((f)=>{
