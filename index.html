@@ -1,5 +1,6 @@
 
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,853 +8,353 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090b0a">
 <title>A Little Place for Sylvii</title>
-
 <style>
-:root{
-  --bg:#090b0a;
-  --paper:#151815;
-  --ink:#eee8df;
-  --muted:#aaa99d;
-  --sage:#829781;
-  --sage-dark:#b2c3a8;
-  --pink:#d7a6b2;
-  --lilac:#b8add4;
-  --line:#34352f;
-  --gold:#e5c995;
-}
-
+:root{--bg:#090b0a;--ink:#eee8df;--muted:#aaa99d;--sage:#829781;--line:#34352f}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-
-body{
-  margin:0;
-  background:
-    radial-gradient(ellipse at 50% 15%,#25221f 0%,transparent 45%),
-    var(--bg);
-  color:var(--ink);
-  font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;
-  line-height:1.6;
-  overflow-x:hidden;
-}
-
+body{margin:0;background:radial-gradient(ellipse at 50% 15%,#25221f 0%,transparent 45%),var(--bg);color:var(--ink);font-family:"Trebuchet MS",system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
 button{font:inherit;cursor:pointer;border:0}
 .wrap{width:min(920px,92%);margin:auto}
-
-.topbar{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:18px 0;
-  color:var(--muted);
-  font-size:.9rem;
-  border-bottom:1px solid var(--line);
-}
-
-.brand{
-  letter-spacing:.08em;
-  font-weight:700;
-  color:#c5c7a8;
-}
-
-.music{
-  background:#171a16;
-  border:1px solid #77745e;
-  border-radius:999px;
-  padding:8px 13px;
-  color:#e8d9b9;
-}
-
-.hero{
-  min-height:76vh;
-  display:grid;
-  place-items:center;
-  text-align:center;
-  position:relative;
-  padding:50px 0 70px;
-}
-
-.eyebrow{
-  text-transform:uppercase;
-  letter-spacing:.2em;
-  font-size:.72rem;
-  color:#c3c29e;
-  font-weight:700;
-}
-
-.hero h1{
-  font-family:Georgia,serif;
-  font-weight:400;
-  font-size:clamp(2.8rem,8vw,5.5rem);
-  line-height:1.06;
-  margin:16px 0;
-}
-
-.hero h1 em{
-  font-weight:400;
-  color:#a9b99f;
-}
-
-.hero p{
-  max-width:490px;
-  color:#c2b9ae;
-  margin:0 auto 25px;
-}
-
-.primary,.soft{
-  border-radius:999px;
-  padding:12px 22px;
-  transition:.2s;
-}
-
-.primary{
-  background:linear-gradient(135deg,#849982,#637963);
-  color:#fffaf0;
-}
-
-.soft{
-  background:#242922;
-  color:#d2d6b8;
-  border:1px solid #4b5547;
-}
-
-.primary:hover,.soft:hover,.music:hover{
-  transform:translateY(-2px);
-}
-
-.sparkle{
-  position:absolute;
-  color:#e4c995;
-  animation:float 5s ease-in-out infinite;
-}
-
-.s1{top:18%;left:14%;font-size:1.7rem}
-.s2{top:28%;right:15%;font-size:1.2rem;animation-delay:1s}
-.s3{bottom:16%;left:22%;font-size:1rem;animation-delay:2s}
-.s4{bottom:20%;right:20%;font-size:1.5rem;animation-delay:.5s}
-
-@keyframes float{
-  0%,100%{transform:translateY(0) rotate(0)}
-  50%{transform:translateY(-13px) rotate(12deg)}
-}
-
-section{
-  padding:65px 0;
-  scroll-margin-top:20px;
-}
-
-.section-head{
-  text-align:center;
-  margin-bottom:28px;
-}
-
-.section-head h2{
-  font:400 clamp(2rem,5vw,3rem) Georgia,serif;
-  margin:5px 0;
-  color:#eadfd5;
-}
-
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:18px 0;color:var(--muted);font-size:.9rem;border-bottom:1px solid var(--line)}
+.brand{letter-spacing:.08em;font-weight:700;color:#c5c7a8}
+.music{background:#171a16;border:1px solid #77745e;border-radius:999px;padding:8px 13px;color:#e8d9b9}
+.hero{min-height:76vh;display:grid;place-items:center;text-align:center;position:relative;padding:50px 0 70px}
+.eyebrow{text-transform:uppercase;letter-spacing:.2em;font-size:.72rem;color:#c3c29e;font-weight:700}
+.hero h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(2.8rem,8vw,5.5rem);line-height:1.06;margin:16px 0}
+.hero h1 em{font-weight:400;color:#a9b99f}
+.hero p{max-width:490px;color:#c2b9ae;margin:0 auto 25px}
+.primary,.soft{border-radius:999px;padding:12px 22px;transition:.2s}
+.primary{background:linear-gradient(135deg,#849982,#637963);color:#fffaf0}
+.soft{background:#242922;color:#d2d6b8;border:1px solid #4b5547}
+.primary:hover,.soft:hover,.music:hover{transform:translateY(-2px)}
+.sparkle{position:absolute;color:#e4c995;animation:float 5s ease-in-out infinite}
+.s1{top:18%;left:14%;font-size:1.7rem}.s2{top:28%;right:15%;font-size:1.2rem;animation-delay:1s}.s3{bottom:16%;left:22%;font-size:1rem;animation-delay:2s}.s4{bottom:20%;right:20%;font-size:1.5rem;animation-delay:.5s}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-13px) rotate(12deg)}}
+section{padding:65px 0;scroll-margin-top:20px}
+.section-head{text-align:center;margin-bottom:28px}
+.section-head h2{font:400 clamp(2rem,5vw,3rem) Georgia,serif;margin:5px 0;color:#eadfd5}
 .section-head p{color:#b9b5a9;margin:0}
+.panel{background:linear-gradient(145deg,#191c18,#101310);border:1px solid #393a32;border-radius:24px;padding:clamp(20px,4vw,34px);box-shadow:0 15px 40px #0008}
 
-.panel{
-  background:linear-gradient(145deg,#191c18,#101310);
-  border:1px solid #393a32;
-  border-radius:24px;
-  padding:clamp(20px,4vw,34px);
-  box-shadow:0 15px 40px #0008;
-}
-
-.garden{
-  min-height:235px;
-  display:flex;
-  align-items:end;
-  justify-content:center;
-  gap:clamp(10px,4vw,34px);
-  padding:25px 10px 5px;
-  position:relative;
-  overflow:hidden;
-}
-
-.flower{
-  font-size:clamp(2.7rem,7vw,4.2rem);
-  background:none;
-  filter:drop-shadow(0 5px 10px #d5a6b222);
-  transition:transform .25s;
-  animation:sway 3s ease-in-out infinite;
-  transform-origin:bottom;
-}
-
+/* GARDEN */
+.garden{min-height:235px;display:flex;align-items:end;justify-content:center;gap:clamp(10px,4vw,34px);padding:25px 10px 5px;position:relative;overflow:hidden}
+.flower{font-size:clamp(2.7rem,7vw,4.2rem);background:none;filter:drop-shadow(0 5px 10px #d5a6b222);transition:transform .25s;animation:sway 3s ease-in-out infinite;transform-origin:bottom}
 .flower:nth-child(even){animation-delay:.7s}
 .flower:hover{transform:scale(1.2)}
+@keyframes sway{0%,100%{rotate:-4deg}50%{rotate:5deg}}
+.garden:after{content:"";position:absolute;bottom:0;left:5%;right:5%;height:2px;background:#68745c;border-radius:100%}
+.hint{text-align:center;color:#aaa99d;font-size:.9rem;margin:12px 0 0}
 
-@keyframes sway{
-  0%,100%{rotate:-4deg}
-  50%{rotate:5deg}
-}
+/* COOKIE JAR */
+.jar-area{text-align:center}
+.jar-stage{width:min(650px,100%);height:470px;margin:0 auto 12px;position:relative;isolation:isolate}
+.cookie-jar{position:absolute;width:min(310px,48vw);height:auto;left:50%;top:50%;transform:translate(-50%,-48%);z-index:2;filter:drop-shadow(0 18px 22px #0009);animation:jarBob 5s ease-in-out infinite}
+@keyframes jarBob{0%,100%{translate:0 0}50%{translate:0 -7px}}
+.floating-note{position:absolute;width:174px;min-height:108px;display:grid;place-items:center;padding:16px 13px;color:#51483f;font:italic .91rem/1.45 Georgia,serif;text-align:center;background-color:#f4eadb;background-image:radial-gradient(ellipse at 15% 18%,#d9b8c455 0 2px,transparent 3px),radial-gradient(ellipse at 82% 22%,#a9b99b55 0 2px,transparent 3px),radial-gradient(ellipse at 20% 82%,#b8add455 0 2px,transparent 3px),radial-gradient(ellipse at 85% 80%,#d7a6b255 0 2px,transparent 3px),repeating-linear-gradient(45deg,transparent 0 16px,#b6a68b18 17px 18px);border:1px solid #cdbb9d;outline:1px solid #f7f0e5;outline-offset:-6px;border-radius:10px 4px 10px 4px;box-shadow:0 9px 20px #0006,inset 0 0 22px #fff8;z-index:3;opacity:0;pointer-events:none;transform:translate(-50%,-50%) scale(.92) rotate(var(--tilt,0deg));transition:opacity .35s ease,transform .5s cubic-bezier(.2,.75,.25,1)}
+.floating-note:before,.floating-note:after{content:'✿  ❀  ✿';position:absolute;left:8px;right:8px;color:#a88e9d55;font-size:12px;letter-spacing:7px;white-space:nowrap;pointer-events:none}
+.floating-note:before{top:5px}.floating-note:after{bottom:5px;color:#82978166}
+.floating-note.show{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(var(--tilt,0deg));animation:noteDrift 4.5s ease-in-out infinite}
+@keyframes noteDrift{0%,100%{translate:0 0}50%{translate:0 -5px}}
+.jar-sparkle{position:absolute;color:#e5c995;z-index:1;animation:float 4s ease-in-out infinite}
+.jar-sparkle.a{left:44%;top:23%;font-size:1.2rem}.jar-sparkle.b{right:28%;bottom:25%;font-size:1rem;animation-delay:1s}.jar-sparkle.c{left:25%;bottom:31%;font-size:.9rem;animation-delay:1.7s}
 
-.garden:after{
-  content:"";
-  position:absolute;
-  bottom:0;
-  left:5%;
-  right:5%;
-  height:2px;
-  background:#68745c;
-  border-radius:100%;
-}
+/* LETTER */
+.letter-wrap{display:grid;place-items:center;min-height:220px}
+.envelope{width:min(330px,85%);height:185px;position:relative;background:#51443f;border-radius:8px;cursor:pointer;box-shadow:0 10px 25px #0008;transition:.3s}
+.envelope:before{content:"";position:absolute;inset:0;background:#74615a;clip-path:polygon(0 0,50% 58%,100% 0);border-radius:8px 8px 0 0}
+.envelope:after{content:"";position:absolute;inset:0;background:#b5a49a;clip-path:polygon(0 100%,50% 43%,100% 100%);border-radius:0 0 8px 8px}
+.seal{position:absolute;z-index:2;top:48%;left:50%;transform:translate(-50%,-50%);background:#79677b;color:#fff0e9;width:38px;height:38px;border-radius:50%;display:grid;place-items:center}
+.envelope.open{transform:translateY(8px) scale(.97);opacity:.45}
+.letter{display:none;max-width:710px;margin:42px auto 0;padding:0 12px 20px;text-align:left;color:#eee8df;background:transparent;border:none;border-radius:0;box-shadow:none;font-family:Georgia,serif;white-space:normal;transform-origin:center}
+.letter.show{display:block;animation:letterAppear 1s ease,letterFloat 8s ease-in-out 1s infinite}
+.letter h3{font-size:1.35rem;font-weight:400;margin:0 0 38px;line-height:1.5}
+.letter .letter-body{font-size:clamp(1.05rem,2.2vw,1.4rem);line-height:1.85;margin:0 0 42px}
+.letter .letter-ending{font-size:clamp(1.05rem,2.2vw,1.4rem);line-height:1.8;margin:0}
+@keyframes letterAppear{from{opacity:0;transform:translateY(15px) rotate(-2deg)}to{opacity:1;transform:translateY(0) rotate(-1deg)}}
+@keyframes letterFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-6px) rotate(-.5deg)}}
 
-.hint{
-  text-align:center;
-  color:#aaa99d;
-  font-size:.9rem;
-  margin:12px 0 0;
-}
-
-.jar-area{
-  text-align:center;
-}
-
-.jar-stage{
-  position:relative;
-  width:100%;
-  max-width:760px;
-  height:440px;
-  margin:0 auto 12px;
-}
-
-.jar{
-  position:absolute;
-  top:50%;
-  left:50%;
-  width:94px;
-  height:94px;
-  font-size:3.5rem;
-  display:grid;
-  place-items:center;
-  margin:0;
-  border:1px solid #6e6650;
-  border-radius:50%;
-  background:radial-gradient(circle at 35% 30%,#34352b,#171a16 72%);
-  box-shadow:0 8px 24px #e4c99518;
-  transform:translate(-50%,-50%);
-  animation:jarFloat 4s ease-in-out infinite;
-  z-index:2;
-}
-
-@keyframes jarFloat{
-  0%,100%{transform:translate(-50%,-50%)}
-  50%{transform:translate(-50%,-54%)}
-}
-
-.message{
-  position:absolute;
-  top:50%;
-  left:50%;
-  width:min(300px,42%);
-  min-height:82px;
-  display:grid;
-  place-items:center;
-  font:italic 1.15rem/1.55 Georgia,serif;
-  color:#e2d4b8;
-  margin:0;
-  padding:16px 18px;
-  background:#101310;
-  border:1px solid #b99b68;
-  border-radius:15px;
-  box-shadow:0 8px 24px #0007;
-  z-index:1;
-  transition:opacity .25s ease;
-}
-
-.letter-wrap{
-  display:grid;
-  place-items:center;
-  min-height:220px;
-}
-
-.envelope{
-  width:min(330px,85%);
-  height:185px;
-  position:relative;
-  background:#51443f;
-  border-radius:8px;
-  cursor:pointer;
-  box-shadow:0 10px 25px #0008;
-  transition:.3s;
-}
-
-.envelope:before{
-  content:"";
-  position:absolute;
-  inset:0;
-  background:#74615a;
-  clip-path:polygon(0 0,50% 58%,100% 0);
-  border-radius:8px 8px 0 0;
-}
-
-.envelope:after{
-  content:"";
-  position:absolute;
-  inset:0;
-  background:#b5a49a;
-  clip-path:polygon(0 100%,50% 43%,100% 100%);
-  border-radius:0 0 8px 8px;
-}
-
-.seal{
-  position:absolute;
-  z-index:2;
-  top:48%;
-  left:50%;
-  transform:translate(-50%,-50%);
-  background:#79677b;
-  color:#fff0e9;
-  width:38px;
-  height:38px;
-  border-radius:50%;
-  display:grid;
-  place-items:center;
-}
-
-.letter{
-  display:none;
-  max-width:620px;
-  margin:25px auto 0;
-  text-align:left;
-  font:1.08rem/1.9 Georgia,serif;
-  color:#d8cdbd;
-  white-space:pre-line;
-}
-
-.letter.show{
-  display:block;
-  animation:fade .8s ease,letterFloat 5s ease-in-out .8s infinite;
-  transform-origin:center;
-}
-
-@keyframes letterFloat{
-  0%,100%{transform:translateY(0) rotate(-1.5deg)}
-  50%{transform:translateY(-5px) rotate(-1.5deg)}
-}
-
-/* MAKE A WISH GAME */
-
+/* WISH GAME */
 .gamebox{text-align:center}
+.score{font-weight:700;color:#c4d1b7;margin:8px}
+.gamefield{min-height:125px;background:linear-gradient(135deg,#20231e,#141713);border:1px solid #302f29;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:clamp(12px,4vw,25px);margin:16px 0;overflow:hidden;padding:15px}
+.wish-star{font-size:2.4rem;background:none;transition:transform .2s;animation:float 2.5s ease-in-out infinite;position:relative;z-index:1;touch-action:manipulation}
+.wish-star:nth-child(even){animation-delay:.5s}.wish-star:hover{transform:scale(1.3)}
 
-.score{
-  font-weight:700;
-  color:#c4d1b7;
-  margin:8px;
-}
-
-.gamefield{
-  min-height:125px;
-  background:linear-gradient(135deg,#20231e,#141713);
-  border:1px solid #302f29;
-  border-radius:16px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:clamp(12px,4vw,25px);
-  margin:16px 0;
-  overflow:hidden;
-  padding:15px;
-}
-
-.wish-star{
-  font-size:2.4rem;
-  background:none;
-  transition:transform .2s;
-  animation:float 2.5s ease-in-out infinite;
-  position:relative;
-  z-index:1;
-  touch-action:manipulation;
-}
-
-.wish-star:nth-child(even){animation-delay:.5s}
-.wish-star:hover{transform:scale(1.3)}
-
-.wish-form{
-  display:none;
-  margin:22px auto 0;
-  max-width:520px;
-}
-
-.wish-form.show{display:block;animation:fade .7s}
-
-.wish-form label{
-  display:block;
-  color:var(--sage-dark);
-  font:1.3rem Georgia,serif;
-  margin-bottom:12px;
-}
-
-.wish-input{
-  width:100%;
-  min-height:105px;
-  padding:14px;
-  border:1px solid var(--line);
-  border-radius:14px;
-  background:#101310;
-  color:#f1e9dc;
-  font-family:inherit;
-  font-size:1rem;
-  line-height:1.6;
-  resize:vertical;
-  outline:none;
-}
-
-.wish-input::placeholder{color:#85877c}
-.wish-input:focus{border-color:#a9b99f}
+/* Wish form now appears without tilt */
+.wish-form{display:none;margin:22px auto 0;max-width:520px}
+.wish-form.show{display:block;animation:softAppear .7s}
+.wish-form label{display:block;color:#b2c3a8;font:1.3rem Georgia,serif;margin-bottom:12px}
+.wish-input{width:100%;min-height:105px;padding:14px;border:1px solid var(--line);border-radius:14px;background:#101310;color:#f1e9dc;font-family:inherit;font-size:1rem;line-height:1.6;resize:vertical;outline:none}
+.wish-input::placeholder{color:#85877c}.wish-input:focus{border-color:#a9b99f}
 .wish-submit{margin-top:14px}
 
-.wish-result{
-  display:none;
-  margin:22px auto 0;
-  padding:22px;
-  background:linear-gradient(145deg,#22291f,#151b16);
-  border:1px solid #46503e;
-  border-radius:18px;
-  max-width:520px;
-  animation:fade .8s;
+/* Wish result now appears without tilt */
+.wish-result{display:none;margin:22px auto 0;padding:22px;background:linear-gradient(145deg,#22291f,#151b16);border:1px solid #46503e;border-radius:18px;max-width:520px;animation:softAppear .8s}
+.wish-result.show{display:block}.wish-result h3{font:400 1.7rem Georgia,serif;color:#c4d1b7;margin:5px 0 12px}
+.wish-result p{color:#e2d8ca;overflow-wrap:anywhere}.wish-final{font:italic 1.1rem Georgia,serif;color:#d9c49f;margin-top:15px}
+
+/* SURPRISE */
+.end{text-align:center;background:linear-gradient(135deg,#20271f,#131713);border:1px solid #41473b;border-radius:28px;padding:42px 22px}
+.end h2{font:400 clamp(2rem,5vw,3rem) Georgia,serif;margin:10px 0;color:#e8d9cb}
+.end p{max-width:520px;margin:0 auto 20px;color:#c2bdb0}
+.hidden-note{display:none;margin-top:20px;font:italic 1.25rem Georgia,serif;color:#d7c8a9}
+.hidden-note.show{display:block;animation:softAppear .7s}
+
+/* Gentle appearance without rotation */
+@keyframes softAppear{
+from{opacity:0;transform:translateY(15px)}
+to{opacity:1;transform:translateY(0)}
 }
 
-.wish-result.show{display:block}
-
-.wish-result h3{
-  font:400 1.7rem Georgia,serif;
-  color:#c4d1b7;
-  margin:5px 0 12px;
-}
-
-.wish-result p{
-  color:#e2d8ca;
-  overflow-wrap:anywhere;
-}
-
-.wish-final{
-  font:italic 1.1rem Georgia,serif;
-  color:#d9c49f;
-  margin-top:15px;
-}
-
-.end{
-  text-align:center;
-  background:linear-gradient(135deg,#20271f,#131713);
-  border:1px solid #41473b;
-  border-radius:28px;
-  padding:42px 22px;
-}
-
-.end h2{
-  font:400 clamp(2rem,5vw,3rem) Georgia,serif;
-  margin:10px 0;
-  color:#e8d9cb;
-}
-
-.end p{
-  max-width:520px;
-  margin:0 auto 20px;
-  color:#c2bdb0;
-}
-
-.hidden-note{
-  display:none;
-  margin-top:20px;
-  font:italic 1.25rem Georgia,serif;
-  color:#d7c8a9;
-}
-
-.hidden-note.show{display:block;animation:fade .7s}
-
-footer{
-  text-align:center;
-  padding:30px 0 45px;
-  color:#99958a;
-  font-size:.82rem;
-}
-
-.petal{
-  position:fixed;
-  top:-25px;
-  pointer-events:none;
-  z-index:5;
-  animation:fall linear forwards;
-  opacity:.7;
-  filter:drop-shadow(0 0 5px #e8c99555);
-}
-
-@keyframes fall{
-  to{transform:translateY(110vh) rotate(500deg);opacity:0}
-}
-
-::selection{
-  background:#718a75;
-  color:white;
-}
-
+footer{text-align:center;padding:30px 0 45px;color:#99958a;font-size:.82rem}
+.petal{position:fixed;top:-25px;pointer-events:none;z-index:5;animation:fall linear forwards;opacity:.7;filter:drop-shadow(0 0 5px #e8c99555)}
+@keyframes fall{to{transform:translateY(110vh) rotate(500deg);opacity:0}}
+::selection{background:#718a75;color:white}
 @media(max-width:600px){
-  .jar-stage{height:440px}
- .message{width:min(300px,88%);font-size:1.05rem} 
-  .hero{min-height:70vh}
-  .s1{left:5%}
-  .s2{right:6%}
-  .s3{left:8%}
-  .s4{right:8%}
-  section{padding:48px 0}
-  .topbar{padding:14px 0}
+.hero{min-height:70vh}.s1{left:5%}.s2{right:6%}.s3{left:8%}.s4{right:8%}
+section{padding:48px 0}.topbar{padding:14px 0}
+.jar-stage{height:550px;max-width:390px}.cookie-jar{width:205px;top:50%}
+.floating-note{width:145px;min-height:102px;font-size:.82rem;padding:14px 10px}
+.letter{padding-left:5px;padding-right:5px}.letter h3{margin-bottom:28px}
+.letter .letter-body{line-height:1.8;margin-bottom:32px}
 }
 </style>
 </head>
-
 <body>
 <div class="wrap">
-
 <header class="topbar">
-  <div class="brand">a little place ♡</div>
-  <button class="music" id="musicBtn" aria-label="Toggle gentle music">♫ Play a tune</button>
+<div class="brand">a little place ♡</div>
+<button class="music" id="musicBtn">♫ Play a tune</button>
 </header>
-
 <main>
-
 <section class="hero" id="home">
-  <span class="sparkle s1">✦</span>
-  <span class="sparkle s2">✧</span>
-  <span class="sparkle s3">✿</span>
-  <span class="sparkle s4">✦</span>
-
-  <div>
-    <div class="eyebrow">a tiny corner of the internet</div>
-    <h1>For you,<br><em>Sylvii.</em></h1>
-    <p>Just a small place filled with gentle things, little surprises, and reminders that you matter.</p>
-    <button class="primary" onclick="document.querySelector('#garden').scrollIntoView({behavior:'smooth'})">Come on in ↓</button>
-  </div>
+<span class="sparkle s1">✦</span><span class="sparkle s2">✧</span><span class="sparkle s3">✿</span><span class="sparkle s4">✦</span>
+<div>
+<div class="eyebrow">a tiny corner of the internet</div>
+<h1>For you,<br><em>Sylvii.</em></h1>
+<p>Just a small place filled with gentle things, little surprises, and reminders that you matter.</p>
+<button class="primary" onclick="document.querySelector('#garden').scrollIntoView({behavior:'smooth'})">Come on in ↓</button>
+</div>
 </section>
 
 <section id="garden">
-  <div class="section-head">
-    <div class="eyebrow">01 · grow a little joy</div>
-    <h2>A garden for you</h2>
-    <p>Tap the flowers and let this little garden bloom.</p>
-  </div>
-
-  <div class="panel">
-    <div class="garden" id="gardenBed">
-      <button class="flower" aria-label="Grow a flower">🌷</button>
-      <button class="flower" aria-label="Grow a flower">🌼</button>
-      <button class="flower" aria-label="Grow a flower">🌸</button>
-      <button class="flower" aria-label="Grow a flower">🌻</button>
-      <button class="flower" aria-label="Grow a flower">🌷</button>
-    </div>
-    <p class="hint" id="gardenHint">A little colour for your day. Tap any flower ♡</p>
-  </div>
+<div class="section-head"><div class="eyebrow">01 · grow a little joy</div><h2>A garden for you</h2><p>Tap the flowers and let this little garden bloom.</p></div>
+<div class="panel">
+<div class="garden" id="gardenBed">
+<button class="flower">🌷</button><button class="flower">🌼</button><button class="flower">🌸</button><button class="flower">🌻</button><button class="flower">🌷</button>
+</div>
+<p class="hint" id="gardenHint">A little colour for your day. Tap any flower ♡</p>
+</div>
 </section>
 
 <section id="jar">
-  <div class="section-head">
-    <div class="eyebrow">02 · a note when you need one</div>
-    <h2>The happy-thought jar</h2>
-    <p>Pick a little note. You can open as many as you like.</p>
-  </div>
-
-  <div class="panel jar-area">
-  <div class="jar-stage" id="jarStage">
-    <span class="jar">🏺</span>
-    <div class="message" id="message">There's a little sunshine in you, even on cloudy days.</div>
-  </div>
-  <button class="soft" id="noteBtn">Pick another note ✨</button>
+<div class="section-head"><div class="eyebrow">02 · a note when you need one</div><h2>The happy-thought jar</h2><p>Pick a little note. You can open as many as you like.</p></div>
+<div class="panel jar-area">
+<div class="jar-stage" id="jarStage">
+<span class="jar-sparkle a">✧</span><span class="jar-sparkle b">✦</span><span class="jar-sparkle c">✧</span>
+<svg class="cookie-jar" viewBox="0 0 320 340" role="img" aria-label="A glass jar filled with chocolate chip cookies">
+<defs>
+<linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".48"/><stop offset=".32" stop-color="#d9e7df" stop-opacity=".13"/><stop offset="1" stop-color="#b7c9c0" stop-opacity=".25"/></linearGradient>
+<linearGradient id="lid" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f5d99b"/><stop offset=".48" stop-color="#c99b55"/><stop offset="1" stop-color="#8c6337"/></linearGradient>
+<linearGradient id="cookie" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#f6d18a"/><stop offset="1" stop-color="#b96e35"/></linearGradient>
+</defs>
+<ellipse cx="160" cy="316" rx="104" ry="13" fill="#000" opacity=".28"/>
+<rect x="91" y="39" width="138" height="42" rx="12" fill="url(#lid)" stroke="#f2d9a5" stroke-width="3"/>
+<path d="M101 47h118" stroke="#fff0c8" stroke-opacity=".6" stroke-width="4" stroke-linecap="round"/>
+<rect x="85" y="72" width="150" height="18" rx="7" fill="#a87943" stroke="#e8c78b" stroke-width="3"/>
+<path d="M78 91 Q78 80 92 80 H228 Q242 80 242 96 L254 265 Q255 292 228 298 H92 Q65 292 66 265 Z" fill="url(#glass)" stroke="#d8e3d8" stroke-opacity=".78" stroke-width="5"/>
+<path d="M82 115 Q160 100 238 115" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="3"/>
+<g fill="url(#cookie)" stroke="#a96835" stroke-width="2"><circle cx="123" cy="151" r="34"/><circle cx="190" cy="146" r="32"/><circle cx="158" cy="202" r="35"/><circle cx="112" cy="245" r="31"/><circle cx="195" cy="250" r="34"/><circle cx="224" cy="202" r="25"/></g>
+<g fill="#583a2b">
+<circle cx="112" cy="140" r="4"/><circle cx="133" cy="158" r="4"/><circle cx="119" cy="169" r="3"/><circle cx="181" cy="136" r="4"/><circle cx="203" cy="151" r="4"/><circle cx="187" cy="164" r="3"/><circle cx="145" cy="190" r="4"/><circle cx="169" cy="207" r="4"/><circle cx="180" cy="190" r="3"/><circle cx="103" cy="237" r="4"/><circle cx="124" cy="254" r="4"/><circle cx="111" cy="260" r="3"/><circle cx="184" cy="239" r="4"/><circle cx="207" cy="257" r="4"/><circle cx="197" cy="271" r="3"/><circle cx="220" cy="195" r="3"/>
+</g>
+<path d="M83 115 Q72 190 82 265" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="8" stroke-linecap="round"/>
+<path d="M235 130 Q247 190 237 250" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="4" stroke-linecap="round"/>
+<path d="M91 291 Q160 304 229 291" fill="none" stroke="#f3e6cf" stroke-opacity=".6" stroke-width="4"/>
+<path d="M143 23q17-12 34 0" fill="none" stroke="#f3dca9" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+</svg>
+<div class="floating-note" id="message" aria-live="polite"></div>
+</div>
+<button class="soft" id="noteBtn">Pick another note ✨</button>
 </div>
 </section>
 
 <section id="letter">
-  <div class="section-head">
-    <div class="eyebrow">03 · something from me</div>
-    <h2>A little letter</h2>
-    <p>No rush. Open it whenever you feel like it.</p>
-  </div>
-
-  <div class="panel">
-    <div class="letter-wrap">
-      <button class="envelope" id="envelope" aria-label="Open the letter">
-        <span class="seal">♡</span>
-      </button>
-    </div>
-
-    <p class="hint" id="letterHint">Tap the envelope to open your letter.</p>
-
-    <div class="letter" id="letterText"> To a girl named Sylvii..♡
-
-heyy Sylvii , How are you? Its me Vaibhav.. , today is your birthday 10th of dec. A very precious day for you and also the day I have been waiting for , dont ask me whyyyy! I just want to say you happy birthday Sylvii , may this birthday is full of positive memories you never forget, I am so glad that I am able to become your friend despite the fact we dont talk that much. If you have got any things to discuss I will be here just like that one incident you shared with me a few days ago. And I hope today on the day of bday , you smile a lot and be happy , again wish you a very happy birthday Sylvii :)
-
-Take care of yourself, alright? You matter. ♡</div>
-  </div>
+<div class="section-head"><div class="eyebrow">03 · something from me</div><h2>A little letter</h2><p>No rush. Open it whenever you feel like it.</p></div>
+<div class="panel">
+<div class="letter-wrap"><button class="envelope" id="envelope" aria-label="Open the letter"><span class="seal">♡</span></button></div>
+<p class="hint" id="letterHint">Tap the envelope to open your letter.</p>
+<div class="letter" id="letterText">
+<h3>To a girl named Sylvii..♡</h3>
+<p class="letter-body">heyy Sylvii , How are you? Its me Vaibhav.. , today is your birthday 10th of dec. A very precious day for you and also the day I have been waiting for , dont ask me whyyyy! I just want to say you happy birthday Sylvii , may this birthday is full of positive memories you never forget, I am so glad that I am able to become your friend despite the fact we dont talk that much. If you have got any things to discuss I will be here just like that one incident you shared with me a few days ago. And I hope today on the day of bday , you smile a lot and be happy , again wish you a very happy birthday Sylvii :)</p>
+<p class="letter-ending">Take care of yourself, alright? You matter. ♡</p>
+</div>
+</div>
 </section>
 
 <section id="game">
-  <div class="section-head">
-    <div class="eyebrow">04 · make a little wish</div>
-    <h2>Make a wish ✨</h2>
-    <p>Collect five stars, then make a wish from your heart.</p>
-  </div>
-
-  <div class="panel gamebox">
-    <div class="score" id="score">Stars collected: 0 / 5</div>
-
-    <div class="gamefield" id="gamefield"></div>
-
-    <p class="hint" id="gameHint">Tap the little stars to collect them. Your wish is waiting! ♡</p>
-
-    <div class="wish-form" id="wishForm">
-      <label for="wishInput">Close your eyes and make a wish... 🌷</label>
-      <textarea class="wish-input" id="wishInput" placeholder="Type your wish here..." maxlength="300"></textarea>
-      <button class="primary wish-submit" id="wishSubmit">Make my wish ✨</button>
-    </div>
-
-    <div class="wish-result" id="wishResult">
-      <div style="font-size:2rem">🌟 ✨ 🌷</div>
-      <h3>Your wish is out there!</h3>
-      <p id="wishDisplay"></p>
-      <div class="wish-final">Even though I said to make a wish I am not able to grant it but I pray and hope every wish your heart holds finds its way to you. May life surprise you with beautiful moments, genuine happiness, and countless reasons to smile. Happy Birthday, Sylvii! ♡</div>
-    </div>
-
-    <button class="soft" id="resetGame" style="margin-top:18px">Start again ↻</button>
-  </div>
+<div class="section-head"><div class="eyebrow">04 · make a little wish</div><h2>Make a wish ✨</h2><p>Collect five stars, then make a wish from your heart.</p></div>
+<div class="panel gamebox">
+<div class="score" id="score">Stars collected: 0 / 5</div>
+<div class="gamefield" id="gamefield"></div>
+<p class="hint" id="gameHint">Tap the little stars to collect them. Your wish is waiting! ♡</p>
+<div class="wish-form" id="wishForm">
+<label for="wishInput">Close your eyes and make a wish... 🌷</label>
+<textarea class="wish-input" id="wishInput" placeholder="Type your wish here..." maxlength="300"></textarea>
+<button class="primary wish-submit" id="wishSubmit">Make my wish ✨</button>
+</div>
+<div class="wish-result" id="wishResult">
+<div style="font-size:2rem">🌟 ✨ 🌷</div>
+<h3>Your wish is out there!</h3>
+<p id="wishDisplay"></p>
+<div class="wish-final">I hope every wish your heart holds finds its way to you. May life surprise you with beautiful moments, genuine happiness, and countless reasons to smile. You deserve all the lovely things this world has to offer. Happy Birthday, Sylvii! ♡</div>
+</div>
+<button class="soft" id="resetGame" style="margin-top:18px">Start again ↻</button>
+</div>
 </section>
 
 <section id="surprise">
-  <div class="end">
-    <div class="eyebrow">05 · one last thing</div>
-    <div style="font-size:2rem">☁️ 🌷 ✨</div>
-    <h2>A little reminder</h2>
-    <p>You are allowed to have slow days, messy days, and days when all you do is get through. That is enough. I hope this tiny corner made your day feel a little softer.</p>
-    <button class="primary" id="surpriseBtn">One last surprise ♡</button>
-    <div class="hidden-note" id="surpriseNote">If today was hard, I hope tomorrow is gentler. And until then, please be kind to yourself, Sylvii. 🌼</div>
-  </div>
+<div class="end">
+<div class="eyebrow">05 · one last thing</div><div style="font-size:2rem">☁️ 🌷 ✨</div>
+<h2>A little reminder</h2>
+<p>You are allowed to have slow days, messy days, and days when all you do is get through. That is enough. I hope this tiny corner made your day feel a little softer.</p>
+<button class="primary" id="surpriseBtn">One last surprise ♡</button>
+<div class="hidden-note" id="surpriseNote">If today was hard, I hope tomorrow is gentler. And until then, please be kind to yourself, Sylvii. 🌼</div>
+</div>
 </section>
-
 </main>
-
 <footer>made with a little thought and a lot of care ♡</footer>
 </div>
 
 <script>
+/* HAPPY-THOUGHT JAR */
 const notes=[
- "Just in case nobody has told you today: you're doing better than you think.",
- "I hope you realise how wonderful you are, even on the days you doubt yourself.",
- "I hope life gives you countless reasons to smile.",
- "Please remember to be proud of yourself. You've come further than you think.",
- "I hope you never feel the need to dim your light for anyone.",
- "If today feels difficult, remember that tomorrow holds another chance.",
- "Even your smallest efforts deserve recognition.",
- "Never underestimate how much your presence means to the people around you."
+"Just in case nobody has told you today: you're doing better than you think. 🌷",
+"I hope you realise how wonderful you are, even on the days you doubt yourself. 🌸",
+"I hope life gives you countless reasons to smile. 🌼",
+"Please remember to be proud of yourself. You've come further than you think. 🌻",
+"I hope you never feel the need to dim your light for anyone. 🌹",
+"If today feels difficult, remember that tomorrow holds another chance. 🪷",
+"Even your smallest efforts deserve recognition. 💐",
+"Never underestimate how much your presence means to the people around you. 🌺"
 ];
-
-const messageEl = document.getElementById('message');
-
-let messagePosition = 0;
-
-function moveMessageAroundJar(){
-
-  const isMobile = window.matchMedia('(max-width:600px)').matches;
-
-  const desktopPositions = [
-    {x:0, y:-150},
-    {x:260, y:0},
-    {x:0, y:150},
-    {x:-260, y:0}
-  ];
-
-  const mobilePositions = [
-    {x:0, y:-150},
-    {x:0, y:150}
-  ];
-
-  const positions = isMobile ? mobilePositions : desktopPositions;
-
-  const position = positions[messagePosition % positions.length];
-
-  messageEl.style.left = `calc(50% + ${position.x}px)`;
-  messageEl.style.top = `calc(50% + ${position.y}px)`;
-  messageEl.style.transform = 'translate(-50%, -50%)';
-
-  messagePosition++;
+const notePositions=[
+{x:50,y:13,r:-5},{x:83,y:34,r:5},{x:78,y:76,r:-4},{x:50,y:87,r:4},
+{x:17,y:76,r:-6},{x:17,y:34,r:5},{x:32,y:15,r:3},{x:68,y:85,r:-3}
+];
+let currentNoteIndex=-1;
+function showNextNote(){
+const el=document.getElementById('message');
+let next=Math.floor(Math.random()*notes.length);
+if(notes.length>1){while(next===currentNoteIndex)next=Math.floor(Math.random()*notes.length)}
+currentNoteIndex=next;
+const pos=notePositions[next];
+el.classList.remove('show');
+el.style.left=pos.x+'%';el.style.top=pos.y+'%';
+el.style.setProperty('--tilt',pos.r+'deg');
+setTimeout(()=>{el.textContent=notes[next];el.classList.add('show')},180);
 }
+showNextNote();
+document.getElementById('noteBtn').addEventListener('click',showNextNote);
 
-moveMessageAroundJar();
-
-document.getElementById('noteBtn').addEventListener('click',()=>{
-
-  const n = notes[Math.floor(Math.random() * notes.length)];
-
-  messageEl.style.opacity = '0';
-
-  setTimeout(()=>{
-
-    messageEl.textContent = n;
-
-    moveMessageAroundJar();
-
-    messageEl.style.opacity = '1';
-
-  },180);
-
+/* FLOWER GARDEN */
+document.querySelectorAll('.flower').forEach(f=>{
+f.addEventListener('click',()=>{
+const blooms=['🌺','🪻','💐','🌹','🌻'];
+f.textContent=blooms[Math.floor(Math.random()*blooms.length)];
+f.style.transform='scale(1.25)';
+document.getElementById('gardenHint').textContent='Look at that — a little more colour. ♡';
+setTimeout(()=>f.style.transform='',300);
+});
 });
 
-document.querySelectorAll('.flower').forEach((f)=>{
- f.addEventListener('click',()=>{
-   const blooms=['🌺','🪻','💐','🌹','🌻'];
-   f.textContent=blooms[Math.floor(Math.random()*blooms.length)];
-   f.style.transform='scale(1.25)';
-   document.getElementById('gardenHint').textContent='Look at that — a little more colour. ♡';
-   setTimeout(()=>f.style.transform='',300);
- });
-});
-
+/* BIRTHDAY LETTER */
 document.getElementById('envelope').addEventListener('click',()=>{
- document.getElementById('envelope').classList.add('open');
- document.getElementById('letterText').classList.add('show');
- document.getElementById('letterHint').textContent='A small note, just for you.';
+document.getElementById('envelope').classList.add('open');
+document.getElementById('letterText').classList.add('show');
+document.getElementById('letterHint').textContent='A small note, just for you.';
 });
 
-/* MAKE A WISH GAME */
-
+/* MAKE A WISH */
 let score=0;
-
 const gamefield=document.getElementById('gamefield');
 const scoreDisplay=document.getElementById('score');
 const gameHint=document.getElementById('gameHint');
 const wishForm=document.getElementById('wishForm');
 const wishInput=document.getElementById('wishInput');
 const wishResult=document.getElementById('wishResult');
-
 function renderStars(){
- gamefield.innerHTML='';
-
- if(score>=5){
-   gamefield.innerHTML='<span style="font-size:2.5rem">🌟 ✨ 🌟</span>';
-   return;
- }
-
- const stars=['⭐','✨','🌟'];
-
- stars.forEach((symbol,index)=>{
-   const star=document.createElement('button');
-   star.className='wish-star';
-   star.type='button';
-   star.setAttribute('aria-label','Collect star');
-   star.textContent=symbol;
-   star.style.animationDelay=(index*.3)+'s';
-   star.addEventListener('click',collectStar);
-   gamefield.appendChild(star);
- });
+gamefield.innerHTML='';
+if(score>=5){gamefield.innerHTML='<span style="font-size:2.5rem">🌟 ✨ 🌟</span>';return}
+['⭐','✨','🌟'].forEach((symbol,index)=>{
+const star=document.createElement('button');
+star.className='wish-star';star.type='button';star.setAttribute('aria-label','Collect star');
+star.textContent=symbol;star.style.animationDelay=(index*.3)+'s';
+star.addEventListener('click',collectStar);gamefield.appendChild(star);
+});
 }
-
 function updateScore(){
- scoreDisplay.textContent=`Stars collected: ${score} / 5`;
-
- if(score>=5){
-   renderStars();
-   gameHint.textContent='You collected all five stars! Now make your wish. ♡';
-   wishForm.classList.add('show');
- }else{
-   renderStars();
-   gameHint.textContent='Lovely! Keep collecting stars. Just a few more! ♡';
- }
+scoreDisplay.textContent=`Stars collected: ${score} / 5`;
+if(score>=5){renderStars();gameHint.textContent='You collected all five stars! Now make your wish. ♡';wishForm.classList.add('show')}
+else{renderStars();gameHint.textContent='Lovely! Keep collecting stars. Just a few more! ♡'}
 }
-
-function collectStar(){
- if(score>=5)return;
- score++;
- updateScore();
-}
-
+function collectStar(){if(score>=5)return;score++;updateScore()}
 renderStars();
-
 document.getElementById('wishSubmit').addEventListener('click',()=>{
- const wish=wishInput.value.trim();
-
- if(!wish){
-   wishInput.focus();
-   wishInput.placeholder='Write your little wish first... ♡';
-   return;
- }
-
- document.getElementById('wishDisplay').textContent='“'+wish+'”';
- wishForm.classList.remove('show');
- wishResult.classList.add('show');
- gameHint.textContent='A little wish, sent into the universe. ✨';
+const wish=wishInput.value.trim();
+if(!wish){wishInput.focus();wishInput.placeholder='Write your little wish first... ♡';return}
+document.getElementById('wishDisplay').textContent='“'+wish+'”';
+wishForm.classList.remove('show');wishResult.classList.add('show');
+gameHint.textContent='A little wish, sent into the universe. ✨';
 });
-
 document.getElementById('resetGame').addEventListener('click',()=>{
- score=0;
- scoreDisplay.textContent='Stars collected: 0 / 5';
- wishForm.classList.remove('show');
- wishResult.classList.remove('show');
- wishInput.value='';
- wishInput.placeholder='Type your wish here...';
- gameHint.textContent='Tap the little stars to collect them. Your wish is waiting! ♡';
- renderStars();
+score=0;scoreDisplay.textContent='Stars collected: 0 / 5';
+wishForm.classList.remove('show');wishResult.classList.remove('show');
+wishInput.value='';wishInput.placeholder='Type your wish here...';
+gameHint.textContent='Tap the little stars to collect them. Your wish is waiting! ♡';
+renderStars();
 });
 
+/* FINAL SURPRISE */
 document.getElementById('surpriseBtn').addEventListener('click',()=>{
- document.getElementById('surpriseNote').classList.toggle('show');
+document.getElementById('surpriseNote').classList.toggle('show');
 });
 
-/* GENTLE BACKGROUND MUSIC */
-
+/* GENTLE ORIGINAL MELODY */
 let audioCtx=null,playing=false,melodyTimer=null,noteIndex=0;
 const melody=[261.63,329.63,392.00,329.63,293.66,349.23,440.00,392.00];
-
 function playSoftNote(freq){
- if(!audioCtx)return;
- const o=audioCtx.createOscillator();
- const g=audioCtx.createGain();
- o.type='sine';
- o.frequency.value=freq;
- g.gain.setValueAtTime(0,audioCtx.currentTime);
- g.gain.linearRampToValueAtTime(.035,audioCtx.currentTime+.08);
- g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+1.15);
- o.connect(g);
- g.connect(audioCtx.destination);
- o.start();
- o.stop(audioCtx.currentTime+1.2);
+if(!audioCtx)return;
+const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+o.type='sine';o.frequency.value=freq;
+g.gain.setValueAtTime(0,audioCtx.currentTime);
+g.gain.linearRampToValueAtTime(.035,audioCtx.currentTime+.08);
+g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+1.15);
+o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+1.2);
 }
-
 document.getElementById('musicBtn').addEventListener('click',async()=>{
- const btn=document.getElementById('musicBtn');
-
- if(!playing){
-   audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();
-   await audioCtx.resume();
-   playing=true;
-   playSoftNote(melody[noteIndex++%melody.length]);
-   melodyTimer=setInterval(()=>{
-     playSoftNote(melody[noteIndex++%melody.length]);
-   },650);
-   btn.textContent='♫ Pause tune';
- }else{
-   clearInterval(melodyTimer);
-   melodyTimer=null;
-   await audioCtx.close();
-   audioCtx=null;
-   playing=false;
-   btn.textContent='♫ Play a tune';
- }
+const btn=document.getElementById('musicBtn');
+if(!playing){
+audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();
+await audioCtx.resume();playing=true;
+playSoftNote(melody[noteIndex++%melody.length]);
+melodyTimer=setInterval(()=>playSoftNote(melody[noteIndex++%melody.length]),650);
+btn.textContent='♫ Pause tune';
+}else{
+clearInterval(melodyTimer);melodyTimer=null;
+await audioCtx.close();audioCtx=null;playing=false;btn.textContent='♫ Play a tune';
+}
 });
 
 /* FALLING PETALS */
-
 function petals(){
- const p=document.createElement('span');
- p.className='petal';
- p.textContent=['✿','✧','·','❀'][Math.floor(Math.random()*4)];
- p.style.left=Math.random()*100+'vw';
- p.style.animationDuration=(7+Math.random()*6)+'s';
- p.style.fontSize=(12+Math.random()*12)+'px';
- p.style.color=['#c7b9d9','#c4d0bd','#e5c6c5'][Math.floor(Math.random()*3)];
- document.body.appendChild(p);
- setTimeout(()=>p.remove(),14000);
+const p=document.createElement('span');p.className='petal';
+p.textContent=['✿','✧','·','❀'][Math.floor(Math.random()*4)];
+p.style.left=Math.random()*100+'vw';p.style.animationDuration=(7+Math.random()*6)+'s';
+p.style.fontSize=(12+Math.random()*12)+'px';
+p.style.color=['#c7b9d9','#c4d0bd','#e5c6c5'][Math.floor(Math.random()*3)];
+document.body.appendChild(p);setTimeout(()=>p.remove(),14000);
 }
-
 setInterval(petals,1800);
 </script>
 </body>
